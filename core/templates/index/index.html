@@ -12,8 +12,6 @@
     <link rel="stylesheet" href="{% static 'asset/css/all.css' %}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@100..900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Barrio&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/htmx.org@1.9.10"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
@@ -2388,6 +2386,207 @@ button[disabled]{
                 transition: none;
             }
         }
+
+        /* Keep the existing hero photo unobstructed and the text readable. */
+        .background {
+            min-height: 100vh;
+            height: auto;
+            background-image: url("{% static 'img/bgimage.png' %}");
+            background-position: center;
+            background-size: cover;
+            padding-top: 4rem;
+        }
+
+        .background:before {
+            display: none;
+        }
+
+        .background:after {
+            display: none;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, .92);
+            border-bottom: 1px solid rgba(20, 45, 40, .12);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-brand h2 {
+            background: none;
+            color: #17675d;
+            -webkit-text-fill-color: currentColor;
+        }
+
+        .nav-link {
+            color: #344a45;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #17675d;
+            background: #e8f5f1;
+        }
+
+        .nav-container-action-bttn .btn-outline {
+            color: #17675d;
+            border-color: #168675;
+        }
+
+        .mobile-menu-toggle span {
+            background: #17675d;
+        }
+
+        .hero {
+            min-height: calc(100vh - 4rem);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 1.5rem;
+            z-index: 1;
+        }
+
+        .hero-content {
+            width: min(100%, 790px);
+            max-width: 790px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .hero-text {
+            width: 100%;
+        }
+
+        .hero-text h1 {
+            max-width: 15ch;
+            margin: 0 auto 1.25rem;
+            color: #fff;
+            font-family: "Inter", sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -.045em;
+            text-align: center;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, .7);
+        }
+
+        .hero-text p {
+            max-width: 560px;
+            margin: 0 auto 2rem;
+            color: rgba(255, 255, 255, .86);
+            font-family: "Inter", sans-serif;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            text-align: center;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, .8);
+        }
+
+        .gradient-text {
+            background: none;
+            color: #72e0c3;
+            -webkit-text-fill-color: currentColor;
+        }
+
+        .btn-primary,
+        .btn-primary:hover,
+        .btn:hover {
+            background: #168675;
+            color: #fff;
+        }
+
+        .btn-primary {
+            font-weight: 600;
+        }
+
+        .btn-outline {
+            border-color: #168675;
+            color: #17675d;
+        }
+
+        .hero-buttons .btn-outline {
+            color: #fff;
+            border-color: rgba(255, 255, 255, .56);
+            text-shadow: 0 1px 4px rgba(0, 0, 0, .6);
+        }
+
+        .section-badge {
+            background: #e8f5f1;
+            color: #17675d;
+        }
+
+        .gradient-icon {
+            background: none;
+            color: #168675;
+            -webkit-text-fill-color: currentColor;
+        }
+
+        .feature-card {
+            border-color: #e4eae8;
+            box-shadow: 0 8px 24px rgba(15, 44, 38, .06);
+        }
+
+        .tutor-card {
+            background: #fff;
+        }
+
+        .tutor-image,
+        .tutor-badge,
+        .comming-badge {
+            background: #e8f5f1;
+            color: #17675d;
+        }
+
+        .how-card:before {
+            background: #d7eee8;
+            color: #15564e;
+        }
+
+        .cta {
+            background: #173c38;
+        }
+
+        .cta::before {
+            display: none;
+        }
+
+        .cta-content {
+            background: none;
+        }
+
+        @media (max-width: 600px) {
+            .nav-container {
+                padding: 12px 16px;
+            }
+
+            .nav-container-action-bttn {
+                gap: 6px;
+            }
+
+            .nav-container-action-bttn .btn {
+                padding: 8px 10px;
+                font-size: .8rem;
+            }
+
+            .hero {
+                padding: 2rem 1rem;
+            }
+
+            .hero-content {
+                padding: 1rem .25rem;
+                gap: 1.25rem;
+            }
+
+            .hero-text h1 {
+                font-size: clamp(2.25rem, 10vw, 3.25rem);
+            }
+
+            .hero-buttons {
+                gap: .75rem;
+            }
+        }
     </style>
 </head>
 
@@ -2405,7 +2604,6 @@ button[disabled]{
                     <a href="#home" class="nav-link active">Home</a>
                     <a href="#features" class="nav-link">Features</a>
                     <a href="#how" class="nav-link">How it works</a>
-                    <a href="#testimonials" class="nav-link">Reviews</a>
 
                 </div>
 
@@ -2432,15 +2630,11 @@ button[disabled]{
             <div class="">
 
                 <div class="hero-content">
-                    <div class="hero-badge reveal">
-                        <i class="fas fa-star"></i>
-                        <span>Trusted by 10,000+ Students</span>
-                    </div>
                     <div class="hero-text reveal">
 
-                        <h1 style='font-family: "Barrio", sans-serif; font-size:57px;'>
-                          Master Any Subject with Confidence. <span class="gradient-text">
-                                </span></h1>
+                        <h1>
+                            Master Any Subject with <span class="gradient-text">Confidence.</span>
+                        </h1>
                         <p>Professional 1-on-1 tutoring for all students, from elementary school to university and beyond.</p>
 
                         <div class="hero-buttons">
@@ -2532,128 +2726,6 @@ button[disabled]{
                     <h3>Book and learn</h3>
                     <p>Schedule sessions, join the virtual classroom, and track your progress.</p>
                   </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-
-    <!-- Testimonials Section -->
-    <section class="testimonials " id="testimonials">
-        <div class="container">
-            <div class="section-header reveal">
-                <div class="section-badge">Success Stories</div>
-                <h2>What Our <span class="gradient-text">Students Say</span></h2>
-                <p>Comments and Rating from our students</p>
-            </div>
-            <div class="testimonials-slider reveal">
-                <div class="testimonials-grid">
-                    <div class="testimonial-card active">
-                      
-                        <div class="testimonial-author">
-                            <img src="{%static 'img/lego.jpg' %}?height=50&width=50" alt="Sarah">
-                            <div>
-                                <h4>Kai Lego </h4>
-                                <span>High School Student</span>  <div class="testimonial-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i> <span> (4.5/5)</span>
-                        </div>
-                            </div>
-                        </div>
-                        <div class="testimonial-content">
-                            <p><span>"</span>TEMAR transformed my understanding of mathematics. Dr. Ahmed's teaching style
-                                is
-                                exceptional, and the platform makes learning so convenient!"</p>
-                        </div>
-
-                    </div>
-                    <div class="testimonial-card active">
-                      
-                        <div class="testimonial-author">
-                            <img src="{%static 'img/makima.jpg' %}?height=50&width=50" alt="Sarah">
-                            <div>
-                                <h4>Makima San</h4>
-                                <span>High School Student</span>  <div class="testimonial-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i> <span> (4.5/5)</span>
-                        </div>
-                            </div>
-                        </div>
-                        <div class="testimonial-content">
-                            <p><span>"</span>TEMAR transformed my understanding of mathematics. Dr. Ahmed's teaching style
-                                is
-                                exceptional, and the platform makes learning so convenient!"</p>
-                        </div>
-
-                    </div>
-                    <div class="testimonial-card active">
-                      
-                        <div class="testimonial-author">
-                            <img src="{%static 'img/bean.jpg' %}?height=50&width=50" alt="Sarah">
-                            <div>
-                                <h4>Mr Bean</h4>
-                                <span>High School Student</span>  <div class="testimonial-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i> <span> (4/5)</span>
-                        </div>
-                            </div>
-                        </div>
-                        <div class="testimonial-content">
-                            <p><span>"</span>Good user interface. Easy to use, arif paymetn system, overall I recommend this for Messi"</p>
-                        </div>
-
-                    </div>
-                    <div class="testimonial-card active">
-                      
-                        <div class="testimonial-author">
-                            <img src="{%static 'img/donald.jpg' %}?height=50&width=50" alt="Sarah">
-                            <div>
-                                <h4>Donald Duck</h4>
-                                <span>Disnip School Student</span>  <div class="testimonial-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i> <span> (4.5/5)</span>
-                        </div>
-                            </div>
-                        </div>
-                        <div class="testimonial-content">
-                            <p><span>"</span>I only Like to learn heare in Flare, I know I'm a cartoon character but stil, it awesome"</p>
-                        </div>
-
-                    </div>
-                    <div class="testimonial-card active">
-                      
-                        <div class="testimonial-author">
-                            <img src="{%static 'img/big.jpg' %}?height=50&width=50" alt="Sarah">
-                            <div>
-                                <h4>Hero 5</h4>
-                                <span>CEO at Stark company</span>  <div class="testimonial-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i> <span> (4.5/5)</span>
-                        </div>
-                            </div>
-                        </div>
-                        <div class="testimonial-content">
-                            <p><span>"</span> A great Opportunity for the young generation to use their devices for  good "</p>
-                        </div>
-
-                    </div>
-                   
                 </div>
             </div>
         </div>
@@ -2771,24 +2843,6 @@ button[disabled]{
                 if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
             });
         });
-
-        
-let slideIndex = 0;
-showSlides();
-
-function showSlides() {
-  let i;
-  let slides = document.getElementsByClassName("testimonial-card");
-   for (i = 0; i < slides.length; i++) {
-    slides[i].style.display = "none";  
-  }
-  slideIndex++;
-  if (slideIndex > slides.length) {slideIndex = 1}    
-  
-  slides[slideIndex-1].style.display = "flex";  
-   setTimeout(showSlides, 3000); // Change image every 5 seconds
-}
-
 
     </script>
 </body>
